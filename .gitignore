@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+._*
+
+# Office 開檔時的暫存檔
+~$*
+
+# Google 雲端硬碟同步暫存
+.tmp.driveupload/
+.tmp.drivedownload/
