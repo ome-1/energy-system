@@ -124,22 +124,23 @@ p { margin: 0 0 12px; }
   border-radius: 12px; font-size: 24px; line-height: 1.7;
 }
 .quote strong { color: var(--accent); }
+.quote .nw { white-space: nowrap; } /* 換行只落在句讀處，不把「守恆」拆開 */
 .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
 /* 首頁：學生疑問與舉手統計在左，網站 QR code 在右（跨兩列） */
-.intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px; }
-.intro .quote { grid-column: 1; }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto; column-gap: 16px; }
+.intro .quote { grid-column: 1; display: flex; flex-direction: column; justify-content: center; padding-left: 22px; padding-right: 22px; } /* QR 卡較高時，疑問框跟著拉高、文字垂直置中 */
 .intro .panel { grid-column: 1; }
 .qr-card {
   grid-column: 2; grid-row: 1 / span 2; margin: 8px 0 16px; padding: 14px 16px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
   background: var(--surface); border: 1px solid var(--border); border-radius: 12px; text-align: center;
 }
-.qr-img { display: block; width: 168px; height: 168px; border-radius: 6px; } /* 白底含留白，深色模式也掃得到 */
-.qr-card .cap { font-weight: 700; font-size: 15px; }
+.qr-img { display: block; width: 224px; height: 224px; border-radius: 6px; } /* 白底含留白，深色模式也掃得到 */
+.qr-card .cap { font-weight: 700; font-size: 16px; }
 .qr-card a { color: var(--muted); font-size: 13px; text-decoration: none; }
 .qr-card a:hover { text-decoration: underline; }
-@media (max-width: 1000px) { .qr-card { padding: 12px; } .qr-img { width: 136px; height: 136px; } .qr-card a { font-size: 12px; } }
-@media (max-width: 640px) { .intro { display: block; } .qr-card { display: none; } } /* 手機上已經在這一頁了 */
+@media (max-width: 1000px) { .qr-card { padding: 12px; } .qr-img { width: 180px; height: 180px; } .qr-card a { font-size: 12px; } }
+@media (max-width: 640px) { .intro { display: block; } .qr-card { margin: 0 0 16px; } .qr-img { width: 200px; height: 200px; } } /* 窄螢幕：QR code 排在舉手統計下方 */
 
 .tally { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .tally .label { font-weight: 700; margin-right: 6px; }
@@ -400,10 +401,10 @@ footer.bar button:disabled { opacity: .4; cursor: default; }
     <p class="kicker">步驟 1｜引起動機</p>
     <h2>一位同學的疑問</h2>
     <div class="intro">
-    <blockquote class="quote">
-      「物體往下掉時，我們說<strong>重力位能減少、動能增加</strong>，所以力學能守恆。<br>
-      可是<strong>重力明明對物體作正功</strong>，力學能不是應該<strong>增加</strong>嗎？為什麼還會守恆？」
-    </blockquote>
+    <blockquote class="quote"><div>
+      「物體往下掉時，我們說<strong class="nw">重力位能減少、動能增加</strong>，<span class="nw">所以力學能守恆。</span><br>
+      可是<strong class="nw">重力明明對物體作正功</strong>，<span class="nw">力學能不是應該<strong>增加</strong>嗎？</span><wbr><span class="nw">為什麼還會守恆？」</span>
+    </div></blockquote>
     <div class="panel">
       <div class="tally">
         <span class="label">你同意他嗎？</span>

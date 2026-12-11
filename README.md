@@ -2,7 +2,7 @@
 
 10 分鐘迷你教學用的單頁互動教材（`index.html`，不需網路、不需安裝，直接用瀏覽器開啟）。
 
-線上版：<https://ome-1.github.io/energy-system/>（GitHub Pages）。首頁右側有這個網址的 QR code（`qr-code.svg`，已內嵌在 `index.html`），學生可以用手機掃描開啟；螢幕寬度 640px 以下時不顯示。
+線上版：<https://ome-1.github.io/energy-system/>（GitHub Pages）。首頁右側有這個網址的 QR code（`qr-code.svg`，已內嵌在 `index.html`），學生可以用手機掃描開啟（寬螢幕 224px；1000px 以下 180px；640px 以下排在舉手統計下方，200px）。
 
 所有數學式都以 LaTeX 排版：頁面內嵌 MathJax 3.2.2（tex-svg，Apache 2.0 授權，約 2.1 MB），離線也能正確顯示，所以檔案約 2.2 MB。文字中的 `\( … \)` 由 MathJax 開頁時排版，程式產生的文字（數值欄名稱、觀察重點、算式列、測驗等）當場轉成 SVG；畫布上的數學式（長條圖與圖例的 K、U重、E，π 刻度、分布圖說明、動畫標示等）則把 MathJax 產生的 SVG 轉成圖片畫上去，並依算式、字級、顏色快取，播放時仍維持每秒 60 格。
 
